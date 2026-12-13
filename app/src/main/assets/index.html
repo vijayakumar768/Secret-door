@@ -80,7 +80,7 @@ const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Storage full - use smaller photos');return false}};
 function toast(m,v){const t=$('#toast');t.innerHTML=`<span>${v?'✓ ':''}${esc(m)}</span>${v?'<b>VIEW</b>':''}`;t.style.background=/(fill|Enter|Wrong|not set|Could not|full|Write)/.test(m)?'#e0334f':'';t.onclick=v?()=>{t.style.display='none';go('bag')}:null;t.style.display='flex';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
 /* ====== OWNER SETTINGS: edit these before building ====== */
-const DEF={shop:'My Shop',em:'YOUR_EMAIL@gmail.com',ph:'',cur:'$',pin:'1234',plabel:'WELCOME',promo:'Discreet packaging on every order'};
+const DEF={shop:'My Shop',em:'viralnpc@proton.me',ph:'',cur:'$',pin:'1234',plabel:'WELCOME',promo:'Discreet packaging on every order'};
 const SEED=[]; /* optional: products everyone sees, e.g. {id:1,name:'Item',price:10,desc:'Text',cat:'Popular',opts:'Gift wrap:2, Extra photo:5',img:''} */
 /* ======================================================= */
 let products=LS('products',null)||SEED,cart=LS('cart',[]),cfg={...DEF,...LS('cfg',{})};
